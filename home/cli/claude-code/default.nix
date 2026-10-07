@@ -1,4 +1,12 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+let
+  ponytail = pkgs.fetchFromGitHub {
+    owner = "DietrichGebert";
+    repo = "ponytail";
+    rev = "v4.10.0";
+    sha256 = "sha256-PES5XrSYx0VBXWVHEDRykGy0SAmJfV/luzy8Gfg0aAQ=";
+  };
+in {
   programs.claude-code = {
     enable = true;
     commands = {
@@ -10,13 +18,11 @@
       DISABLE_TELEMETRY = 1;
       CLAUDE_CODE_NO_FLICKER = 1;
     };
+    marketplaces = {
+      inherit ponytail;
+    };
     plugins = {
-      # caveman = pkgs.fetchFromGitHub {
-      #   owner = "juliusbrussee";
-      #   repo = "caveman";
-      #   rev = "v1.9.1";
-      #   sha256 = "sha256-VqRHx3/4SSCnEh3cUJ/he5saIfwNhS0hOzoH/wwtU2o=";
-      # };
+      inherit ponytail;
     };
   };
 

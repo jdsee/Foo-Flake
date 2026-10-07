@@ -1,0 +1,11 @@
+/* Light theme tokens — mirrored in mako.nix */
+@define-color bg rgba(242, 242, 242, 0.9);
+@define-color fg #2e2e2e;
+@define-color muted-fg #9a9a9a;
+@define-color focused-fg #2e3440;
+@define-color inactive-workspace #9691ab;
+@define-color accent #F79B56;
+@define-color urgent #c9545d;
+@define-color taskbar-active-bg #c7cce0;
+@define-color track-bg #cccccc;
+@define-color fill wheat;

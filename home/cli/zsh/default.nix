@@ -10,7 +10,8 @@ in
 {
   programs.zsh = {
     enable = true;
-    enableCompletion = false; # slows down session start when enabled
+    # Left off on purpose: NixOS's programs.zsh.enableGlobalCompInit already runs `compinit`
+    enableCompletion = false;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     dotDir = "${config.xdg.configHome}/zsh";
@@ -54,22 +55,17 @@ in
     };
 
     sessionVariables = {
-      PATH = "$PATH:$HOME/bin:$HOME/.local/bin:$HOME/.config/rofi/scripts";
-      GPG_TTY = "$(tty)";
-      SSH_AUTH_SOCK = "$(gpgconf --list-dirs agent-ssh-socket)";
-      MANPAGER = "nvim +Man!";
       PURE_NODE_ENABLED = 0;
       PURE_CMD_MAX_EXEC_TIME = 1;
       LAUNCHER = "launcher_t4";
     };
 
-    initContent = ''
+    initContent = lib.mkMerge [
+      (lib.mkOrder 1000 ''
       autoload -U promptinit; promptinit
       prompt pure
 
       gpg-connect-agent updatestartuptty /bye > /dev/null
-
-      export PATH="$PATH:$HOME/bin:$HOME/.config/rofi/scripts:$HOME/.cargo/bin";
 
       # Autosuggest
       bindkey -M emacs '^O' autosuggest-accept
@@ -106,7 +102,19 @@ in
       export BUN_INSTALL="$HOME/.bun"
       export PATH="$BUN_INSTALL/bin:$PATH"
       [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-    '';
+      '')
+
+      # Don't let completion's internal cd's trigger direnv. Order 1600 = after HM's direnv hook.
+      (lib.mkOrder 1600 ''
+        if (( ''${+functions[_direnv_hook]} )); then
+          functions -c _direnv_hook _direnv_hook_orig
+          _direnv_hook() {
+            (( ''${funcstack[(I)_main_complete]} )) && return
+            _direnv_hook_orig
+          }
+        fi
+      '')
+    ];
 
     shellAliases = {
       open = "xdg-open";

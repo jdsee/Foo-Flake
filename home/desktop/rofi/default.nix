@@ -13,13 +13,6 @@
     font = "GeistMono Nerd Font 12";
     terminal = "$TERM";
     cycle = true;
-    pass = {
-      enable = true;
-      package = pkgs.rofi-pass-wayland;
-      stores = [
-        "/home/jdsee/.password-store"
-      ];
-    };
     extraConfig = {
       matching = "glob";
     };

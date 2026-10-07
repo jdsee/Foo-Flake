@@ -1,0 +1,11 @@
+/* Dark theme tokens — baseline colors, mirrored in mako.nix */
+@define-color bg rgba(40, 40, 40, 0.9);
+@define-color fg #d3d3d3;
+@define-color muted-fg #696969;
+@define-color focused-fg #d8dee9;
+@define-color inactive-workspace #6E6A86;
+@define-color accent #F79B56;
+@define-color urgent #c9545d;
+@define-color taskbar-active-bg #7f849c;
+@define-color track-bg black;
+@define-color fill wheat;

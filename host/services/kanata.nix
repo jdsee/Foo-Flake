@@ -2,7 +2,13 @@
   services.kanata = {
     enable = true;
     keyboards.default = {
-      extraDefCfg = "process-unmapped-keys yes";
+      extraDefCfg = ''
+        process-unmapped-keys yes
+        linux-dev-names-exclude (
+          "Hillside46 Keyboard"
+          "ZMK Project Hillside46 Keyboard"
+        )
+      '';
       config = ''
         (defsrc)
 

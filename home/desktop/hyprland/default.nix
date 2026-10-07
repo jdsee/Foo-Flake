@@ -1,5 +1,6 @@
 { pkgs, lib, config, ... }:
 let
+  # executables
   brightnessctl = lib.getExe pkgs.brightnessctl;
   firefox = lib.getExe pkgs.firefox;
   flameshot = lib.getExe pkgs.flameshot;
@@ -12,10 +13,14 @@ let
   playerctl = lib.getExe pkgs.playerctl;
   rofi = lib.getExe pkgs.rofi;
   waybar = lib.getExe pkgs.waybar;
+
+  # config
+  zmkKbOptions = "ctrl:nocaps,grp:alt_space_toggle,shift:both_capslock_cancel";
 in
 {
   imports = [
     ./waybar.nix
+    ./quickterm.nix
     # ./ashell.nix
   ];
 
@@ -43,6 +48,8 @@ in
 
       windowrule = [
         "match:class ^(firefox)$, match:title ^(Extension: \\(Bitwarden Password Manager\\).*)$, float on, center on, size 500 650"
+        "match:title ^(flameshot)$, float on, center on, size 60% 60%"
+        "match:class ^(com.jdsee.quickterm)$, float on, center on, workspace special:quickterm"
       ];
 
       workspace = [
@@ -73,34 +80,45 @@ in
         };
       };
 
+      # Built-in keyboard gets alt/super swapped (Mac-like) via input.kb_options above.
+      # The ZMK board is excluded from that swap here (host/services/kanata.nix also
+      # excludes it from kanata) so its keymap can use normal alt/super and stay portable.
+      device = [
+        { name = "zmk-project-hillside46-keyboard"; kb_options = zmkKbOptions; }
+        { name = "hillside46-keyboard"; kb_options = zmkKbOptions; }
+      ];
+
       bind = [
         # General
-        "$mod, W, killactive"
+        "$mod, X, killactive"
         "$mod, F, fullscreen"
-        "$mod SHIFT, Space, togglefloating"
-        "$mod ALT, E, exit"
+        "$mod SHIFT, G, togglefloating"
+        # "$mod ALT, ESCAPE, exit"
+        # "$mod ALT, L, exec, ${hyprlock} --grace 5"
         "$mod ALT, L, exec, ${hyprlock} --grace 5"
 
         # Applications
         "$mod, Return, exec, ${ghostty}"
         "$mod, B, exec, ${firefox}"
+        "$mod, CTRL, Return, exec, quickterm"
 
         # Launchers
         "$mod,         Space, exec, ${rofi} -show drun"
         "$mod Control, Space, exec, ${nu} ${../rofi/rofi-gopass.nu}"
         "$mod Control, V    , exec, ${nu} ${../rofi/rofi-nm.nu} vpn"
         "$mod Control, W    , exec, ${nu} ${../rofi/rofi-nm.nu} wifi"
+        "$mod Control, P    , exec, ${nu} ${../rofi/rofi-proxy.nu}"
         "$mod Control, B    , exec, ${nu} ${../rofi/rofi-bt.nu}"
         "$mod Control, O    , exec, ${nu} ${../rofi/rofi-audio.nu} output"
         "$mod Control, I    , exec, ${nu} ${../rofi/rofi-audio.nu} input"
         "$mod Control, E    , exec, ${rofi} emoji"
         "$mod Control, F    , exec, ${rofi} filebrowser"
-        "$mod Control, P    , exec, ${nu} ${../rofi/rofi-proxy.nu}"
 
         # Misc.
-        "$mod,       E, exec, $XDG_CONFIG_HOME/hypr/misc/nvim-input"
-        "$mod Shift, E, exec, $XDG_CONFIG_HOME/hypr/misc/nvim-edit"
-        "$mod,       U, exec, espanso cmd toggle"
+        # TODO: new keymap
+        # "$mod,       E, exec, $XDG_CONFIG_HOME/hypr/misc/nvim-input"
+        # "$mod Shift, E, exec, $XDG_CONFIG_HOME/hypr/misc/nvim-edit"
+        # "$mod,       U, exec, espanso cmd toggle"
 
         # Focus
         "$mod, H, movefocus, l"
@@ -123,29 +141,29 @@ in
         "$mod CTRL, L, resizeactive, 100 0"
 
         # Workspaces
-        "$mod, 1, workspace, 1"
-        "$mod, 2, workspace, 2"
-        "$mod, 3, workspace, 3"
-        "$mod, 4, workspace, 4"
-        "$mod, 5, workspace, 5"
-        "$mod, 6, workspace, 6"
-        "$mod, 7, workspace, 7"
-        "$mod, 8, workspace, 8"
-        "$mod, 9, workspace, 9"
-        "$mod, 0, workspace, 10"
-        "$mod, O, workspace, previous"
+        "$mod, q, workspace, 1"
+        "$mod, w, workspace, 2"
+        "$mod, e, workspace, 3"
+        "$mod, r, workspace, 4"
+        "$mod, t, workspace, 5"
+        "$mod, y, workspace, 6"
+        "$mod, u, workspace, 7"
+        "$mod, i, workspace, 8"
+        "$mod, o, workspace, 9"
+        "$mod, p, workspace, 10"
+        "$mod, TAB, workspace, previous"
 
         # Move to workspaces
-        "$mod SHIFT, 1, movetoworkspace, 1"
-        "$mod SHIFT, 2, movetoworkspace, 2"
-        "$mod SHIFT, 3, movetoworkspace, 3"
-        "$mod SHIFT, 4, movetoworkspace, 4"
-        "$mod SHIFT, 5, movetoworkspace, 5"
-        "$mod SHIFT, 6, movetoworkspace, 6"
-        "$mod SHIFT, 7, movetoworkspace, 7"
-        "$mod SHIFT, 8, movetoworkspace, 8"
-        "$mod SHIFT, 9, movetoworkspace, 9"
-        "$mod SHIFT, 0, movetoworkspace, 10"
+        "$mod SHIFT, q, movetoworkspace, 1"
+        "$mod SHIFT, w, movetoworkspace, 2"
+        "$mod SHIFT, e, movetoworkspace, 3"
+        "$mod SHIFT, r, movetoworkspace, 4"
+        "$mod SHIFT, t, movetoworkspace, 5"
+        "$mod SHIFT, y, movetoworkspace, 6"
+        "$mod SHIFT, u, movetoworkspace, 7"
+        "$mod SHIFT, i, movetoworkspace, 8"
+        "$mod SHIFT, o, movetoworkspace, 9"
+        "$mod SHIFT, p, movetoworkspace, 10"
 
         # Screenshots
         "$mod, S, exec, ${flameshot} gui"
@@ -153,7 +171,7 @@ in
         # "$mod CTRL, S, exec, shoot raw"
 
         # Theme toggle
-        "$mod ALT, T, exec, toggle-theme"
+        "$mod CTRL, T, exec, toggle-theme"
 
         # Notifications
         "$mod, D, exec, makoctl dismiss"
@@ -161,11 +179,13 @@ in
 
         # Monitor focus
         "$mod, N, focusmonitor, +1"
-        "$mod, P, focusmonitor, -1"
         "$mod SHIFT, N, movewindow, mon:+1"
-        "$mod SHIFT, P, movewindow, mon:-1"
-        "$mod SHIFT, >, movecurrentworkspacetomonitor, +1"
-        "$mod SHIFT, <, movecurrentworkspacetomonitor, -1"
+        "$mod, APOSTROPHE, movecurrentworkspacetomonitor, +1"
+        # TODO: new keymap
+        # "$mod, P, focusmonitor, -1"
+        # "$mod SHIFT, P, movewindow, mon:-1"
+        # "$mod SHIFT, Period, movecurrentworkspacetomonitor, +1"
+        # "$mod SHIFT, Comma, movecurrentworkspacetomonitor, -1"
       ];
 
       bindl = [
@@ -181,12 +201,13 @@ in
         ", XF86MonBrightnessDown, exec, ${brightnessctl} set 5%-"
 
         # Function keys
-        ", F2, exec, ${playerctl} previous"
-        ", F3, exec, ${playerctl} play-pause"
-        ", F4, exec, ${playerctl} next"
-        ", F6, exec, ${pamixer} -d 5"
-        ", F7, exec, ${pamixer} --toggle-mute"
-        ", F8, exec, ${pamixer} -i 5"
+        # TODO: new keymap
+        # ", F2, exec, ${playerctl} previous"
+        # ", F3, exec, ${playerctl} play-pause"
+        # ", F4, exec, ${playerctl} next"
+        # ", F6, exec, ${pamixer} -d 5"
+        # ", F7, exec, ${pamixer} --toggle-mute"
+        # ", F8, exec, ${pamixer} -i 5"
       ];
 
       bindm = [

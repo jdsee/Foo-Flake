@@ -33,8 +33,6 @@
 
   security = {
     pam.services = {
-      waylock = { };
-      swaylock = { };
       hyprlock.text = "auth include login";
     };
   };

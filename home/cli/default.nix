@@ -41,7 +41,11 @@
   home = {
     sessionVariables = {
       EDITOR = "nvim";
-      DIRENV_LOG_FORMAT = "";
+      PATH = "$PATH:$HOME/bin:$HOME/.local/bin:$HOME/.config/rofi/scripts:$HOME/.cargo/bin";
+      GPG_TTY = "$(tty)";
+      SSH_AUTH_SOCK = "$(gpgconf --list-dirs agent-ssh-socket)";
+      MANPAGER = "nvim +Man!";
+      DIRENV_LOG_FORMAT = ""; # Silence direnv's loading/unloading lines (they spam during tab-completion)
     };
 
     packages = with pkgs; [
@@ -73,6 +77,7 @@
       libimobiledevice
       ifuse
       git-crypt
+      timr-tui
 
       # compression
       p7zip

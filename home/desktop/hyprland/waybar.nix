@@ -5,6 +5,7 @@
       source = ../waybar/mako_status.sh;
       executable = true;
     };
+    "waybar/theme.css".source = ../waybar/theme-dark.css;
   };
   programs.waybar = {
     enable = true;

@@ -4,6 +4,8 @@
 /* ......................................... */
 /* --- 👍 designed by https://github.com/Krautt  👍 --- */
 
+@import url("theme.css");
+
 * {
   font-family: "Geist Mono Nerd Font";
   font-weight: normal;
@@ -14,8 +16,8 @@
 }
 
 window#waybar {
-  background: rgba(40, 40, 40, 0.9);
-  color: #d3d3d3;
+  background: @bg;
+  color: @fg;
   border-radius: 0;
 }
 
@@ -49,19 +51,19 @@ window#waybar.empty #window {
   padding: 0px;
   padding-left: 13px;
   padding-right: 13px;
-  color: #696969;
+  color: @muted-fg;
 }
 
 #tags button.occupied {
-  color: #d3d3d3;
+  color: @fg;
 }
 
 #tags button.focused {
-  border-top: 0px solid #F79B56;
+  border-top: 0px solid @accent;
 }
 
 #tags button.urgent {
-  border: 2px solid #c9545d;
+  border: 2px solid @urgent;
 }
 
 /* Mako */
@@ -70,14 +72,14 @@ window#waybar.empty #window {
 }
 
 #custom-mako.muted {
-  color: #c9545d;
+  color: @urgent;
 }
 
 /* Workspaces */
 
 #workspaces button {
   background: transparent;
-  color: #6E6A86;
+  color: @fg;
   box-shadow: none;
   text-shadow: none;
   padding: 0px;
@@ -85,19 +87,23 @@ window#waybar.empty #window {
   padding-right: 4px;
 }
 
+#workspaces button.empty {
+  color: @inactive-workspace;
+}
+
 #workspaces button.active {
-  color: #F79B56;
-  border-top: 0px solid #F79B56;
+  color: @accent;
+  border-top: 0px solid @accent;
   padding-left: 8px;
   padding-right: 8px;
 }
 
 #workspaces button.focused {
-  color: #d8dee9;
+  color: @focused-fg;
 }
 
 #workspaces button.urgent {
-  color: #c9545d;
+  color: @urgent;
 }
 
 #backlight,
@@ -164,7 +170,7 @@ window#waybar.empty #window {
 }
 
 #taskbar button.active {
-  background-color: #7f849c;
+  background-color: @taskbar-active-bg;
   padding-left: 12px;
   padding-right: 12px;
   /* animation: gradient_f 20s ease-in infinite; */
@@ -193,13 +199,13 @@ window#waybar.empty #window {
   min-width: 80px;
   min-height: 10px;
   border-radius: 5px;
-  background-color: black;
+  background-color: @track-bg;
 }
 
 #pulseaudio-slider highlight {
   min-height: 10px;
   border-radius: 5px;
-  background-color: wheat;
+  background-color: @fill;
 }
 
 #backlight-slider slider {
@@ -215,11 +221,11 @@ window#waybar.empty #window {
   min-width: 80px;
   min-height: 10px;
   border-radius: 5px;
-  background-color: black;
+  background-color: @track-bg;
 }
 
 #backlight-slider highlight {
   min-width: 10px;
   border-radius: 5px;
-  background-color: wheat;
+  background-color: @fill;
 }

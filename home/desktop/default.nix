@@ -17,10 +17,11 @@
     ./rbw.nix
     ./rofi
     ./screenshot.nix
-    ./swayidle.nix
+    # ./swayidle.nix
     ./tofi
     ./toggle-jira-locale.nix
     ./toggle-theme.nix
+    ./udiskie.nix
     ./wallpaper
     ./wayland-pipewire-idle-inhibit.nix
   ];
@@ -44,7 +45,6 @@
     wlr-randr # manage monitors in wayland (xrandr alternative)
     wdisplays
     wtype # automate typing input
-    waylock # Screen-Lock
     nemo # filebrowser
   ];
 }

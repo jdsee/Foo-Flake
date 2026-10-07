@@ -32,6 +32,7 @@ def main [] {
 
 def list-bt-devices [] {
   bt devices
+  | lines
   | parse '{type} {id} {name}'
   | each { |dev| device-info $dev.id }
   | sort-by -r connected

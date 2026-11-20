@@ -37,7 +37,10 @@
       # label/shape/input-field all target every monitor ("") rather than
       # hardcoded output names, so they also render on the built-in screen
       # (whose output name isn't guaranteed to be "eDP-1"). Positions are
-      # modest, centered offsets so the layout doesn't clip on smaller panels.
+      # percentages (not fixed px) so the gaps between elements stay
+      # proportional across monitors with different scales/resolutions —
+      # fixed-px offsets combined with %-sized boxes collided on the
+      # laptop panel's auto-picked 1.6 scale.
       label = [
         {
           monitor = "";
@@ -45,7 +48,7 @@
           color = "rgba(216, 222, 233, 0.70)";
           font_size = 20;
           font_family = "Geist Mono Nerd Font";
-          position = "0, 130";
+          position = "0, 12%";
           halign = "center";
           valign = "center";
         }
@@ -55,7 +58,7 @@
           color = "rgba(216, 222, 233, 0.70)";
           font_size = 90;
           font_family = "Geist Mono Nerd Font";
-          position = "0, 50";
+          position = "0, 4.6%";
           halign = "center";
           valign = "center";
         }
@@ -65,7 +68,7 @@
           color = "rgba(216, 222, 233, 0.80)";
           font_size = 16;
           font_family = "Geist Mono Nerd Font";
-          position = "0, -90";
+          position = "0, -8.3%";
           halign = "center";
           valign = "center";
         }
@@ -78,7 +81,7 @@
           color = "rgba(255, 255, 255, .1)";
           rounding = -1;
           border_size = 0;
-          position = "0, -90";
+          position = "0, -8.3%";
           halign = "center";
           valign = "center";
         }
@@ -99,7 +102,7 @@
           font_family = "Geist Mono Nerd Font";
           placeholder_text = "<i><span foreground=\"##ffffff99\">Enter Password</span></i>";
           hide_input = false;
-          position = "0, -170";
+          position = "0, -15.7%";
           halign = "center";
           valign = "center";
         }

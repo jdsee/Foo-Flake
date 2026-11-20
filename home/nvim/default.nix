@@ -1,7 +1,7 @@
 { pkgs, config, ... }:
 
 let
-  kotlin-lsp = pkgs.callPackage ./kotlin-lsp.nix { };
+  # kotlin-lsp = pkgs.callPackage ./kotlin-lsp.nix { };
 in
 {
   # TODO: Move Neovim config to separate flake
@@ -52,7 +52,7 @@ in
     vscode-langservers-extracted # html/css/json/eslint
     yaml-language-server
     zls
-    kotlin-lsp
+    # kotlin-lsp
   ];
 
   xdg.configFile = {

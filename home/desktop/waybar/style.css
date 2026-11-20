@@ -4,7 +4,7 @@
 /* ......................................... */
 /* --- 👍 designed by https://github.com/Krautt  👍 --- */
 
-@import url("theme.css");
+@import url("@themeCss@");
 
 * {
   font-family: "Geist Mono Nerd Font";

@@ -1,15 +1,27 @@
-{ config, ... }:
+{ config, lib, pkgs, ... }:
 {
   xdg.configFile = {
     "mako/status.sh" = {
       source = ../waybar/mako_status.sh;
       executable = true;
     };
-    "waybar/theme.css".source = ../waybar/theme-dark.css;
+    "waybar/theme-dark.css".source = ../waybar/theme-dark.css;
+    "waybar/theme-light.css".source = ../waybar/theme-light.css;
   };
+
+  # Kept outside home-manager's store so toggle-theme can repoint it freely.
+  home.activation.seedWaybarTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    mkdir -p "${config.xdg.dataHome}/waybar"
+    if [ ! -e "${config.xdg.dataHome}/waybar/theme.css" ]; then
+      ln -sfn "${config.xdg.configHome}/waybar/theme-dark.css" "${config.xdg.dataHome}/waybar/theme.css"
+    fi
+  '';
+
   programs.waybar = {
     enable = true;
-    style = ../waybar/style.css;
+    style = pkgs.replaceVars ../waybar/style.css {
+      themeCss = "${config.xdg.dataHome}/waybar/theme.css";
+    };
     settings =
       let
         modules = {

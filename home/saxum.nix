@@ -15,6 +15,7 @@ let
     franz
     rambox
     libreoffice
+    ytmdesktop
   ];
   utils = with pkgs; [
     bitwarden-desktop

@@ -7,6 +7,8 @@ let
     sha256 = "sha256-PES5XrSYx0VBXWVHEDRykGy0SAmJfV/luzy8Gfg0aAQ=";
   };
 in {
+  home.packages = [ pkgs.uv ];
+
   programs.claude-code = {
     enable = true;
     commands = {
@@ -23,6 +25,15 @@ in {
     };
     plugins = {
       inherit ponytail;
+    };
+    mcpServers = {
+      atlassian = {
+        command = "uvx";
+        args = [ "mcp-atlassian" ];
+        env = {
+          READ_ONLY_MODE = "true";
+        };
+      };
     };
   };
 

@@ -1,11 +1,9 @@
 { pkgs, config, ... }:
 let
-  waybarThemeLight = ./waybar/theme-light.css;
-  waybarThemeDark = ./waybar/theme-dark.css;
-
   toggle-theme = pkgs.writeShellScriptBin "toggle-theme" ''
-    state_file="''${XDG_DATA_HOME:-$HOME/.local/share}/theme-mode"
-    mkdir -p "$(dirname "$state_file")"
+    data_home="''${XDG_DATA_HOME:-$HOME/.local/share}"
+    state_file="$data_home/theme-mode"
+    mkdir -p "$(dirname "$state_file")" "$data_home/waybar"
 
     # Seed the state file once from gsettings, since that's the only place
     # the previously-chosen theme is recorded before we start tracking it.
@@ -27,7 +25,7 @@ let
       hyprctl hyprpaper wallpaper "desc:${config.monitors.secondary},${config.wallpaper.dark.secondary}" || true
 
       makoctl mode -r light || true
-      install -Dm644 ${waybarThemeDark} "$XDG_CONFIG_HOME/waybar/theme.css"
+      ln -sfn "$XDG_CONFIG_HOME/waybar/theme-dark.css" "$data_home/waybar/theme.css"
       pkill -SIGUSR2 waybar || true
 
       echo dark > "$state_file"
@@ -42,7 +40,7 @@ let
       hyprctl hyprpaper wallpaper "desc:${config.monitors.secondary},${config.wallpaper.light.secondary}" || true
 
       makoctl mode -a light || true
-      install -Dm644 ${waybarThemeLight} "$XDG_CONFIG_HOME/waybar/theme.css"
+      ln -sfn "$XDG_CONFIG_HOME/waybar/theme-light.css" "$data_home/waybar/theme.css"
       pkill -SIGUSR2 waybar || true
 
       echo light > "$state_file"

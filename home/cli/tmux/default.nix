@@ -17,7 +17,7 @@
   };
 
   programs.tmate = {
-    enable = true;
+    enable = false; # CVE-2018-1
   };
 
   xdg.configFile = {

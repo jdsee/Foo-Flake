@@ -6,7 +6,8 @@
   ];
 
   home.sessionVariables = {
-    MUX_BACKEND = "herdr";
+    # Use Tmux for now, since herdr struggles with german locale chars
+    # MUX_BACKEND = "herdr";
   };
 
   # programs.herdr = {

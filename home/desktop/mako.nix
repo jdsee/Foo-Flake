@@ -1,4 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
+let
+  nu = lib.getExe pkgs.nushell;
+  notificationExpand = ./rofi/rofi-notification.nu;
+in
 {
   home.packages = with pkgs; [
     libnotify
@@ -21,6 +25,10 @@
 
 
     extraConfig = ''
+      # Middle-click expands the full (untruncated) summary + body in rofi.
+      # Left-click keeps mako's default of invoking the notification's own action.
+      on-button-middle=exec ${nu} ${notificationExpand} "$id"
+
       [mode=mute]
       invisible=1
 

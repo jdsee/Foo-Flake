@@ -1,4 +1,5 @@
 return {
+  enabled = false, -- replaced by jdsee/notes.lua (:Techo)
   "obsidian-nvim/obsidian.nvim",
   version = "*",
   lazy = false,

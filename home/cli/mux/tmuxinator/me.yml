@@ -48,4 +48,4 @@ windows:
   - notes:
       root: ~/vaults/notes
       panes:
-        - nvim -c "Obsidian today"
+        - nvim -c Techo

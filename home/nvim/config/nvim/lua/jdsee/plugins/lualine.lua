@@ -15,6 +15,12 @@ local function winbar_filename()
   end
 end
 
+-- Hint set by jdsee/notes.lua in the Techo migration tab.
+local techo_hint = {
+  function() return vim.w.techo_hint end,
+  cond = function() return vim.w.techo_hint ~= nil end,
+}
+
 return {
   'nvim-lualine/lualine.nvim',
   config = function()
@@ -31,9 +37,11 @@ return {
         lualine_c = { 'filename' }
       },
       winbar = {
+        lualine_a = { techo_hint },
         lualine_z = { winbar_filename }
       },
       inactive_winbar = {
+        lualine_a = { techo_hint },
         lualine_z = { winbar_filename }
       }
     }

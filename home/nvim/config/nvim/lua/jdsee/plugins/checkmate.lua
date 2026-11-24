@@ -1,4 +1,5 @@
 return {
+  enabled = false, -- replaced by jdsee/notes.lua (:Techo)
   "bngarren/checkmate.nvim",
   ft = "markdown",
   opts = {

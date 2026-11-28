@@ -49,7 +49,7 @@
     {
       packages.${system}.default = pkgs;
       formatter.${system} = pkgs.nixpkgs-fmt;
-      overlays = import ./overlays { inherit inputs; inherit system; };
+      overlays = import ./overlays { inherit inputs; };
 
       # nixos-rebuild switch --flake .#your-hostname
       # - Find conflicting HM file: just conflict
@@ -72,6 +72,15 @@
           extraSpecialArgs = { inherit inputs outputs self; };
           modules = [
             ./home/saxum.nix
+          ];
+        };
+
+        # nix run home-manager -- switch --flake .#jdsee@lumia
+        "jdsee@lumia" = home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+          extraSpecialArgs = { inherit inputs outputs self; };
+          modules = [
+            ./home/lumia.nix
           ];
         };
       };

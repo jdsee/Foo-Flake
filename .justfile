@@ -2,9 +2,14 @@ alias s := switch
 
 default: switch
 
-switch:
-  sudo -v && nixos-rebuild switch --flake ~/foo-flake#saxum --sudo
+[linux]
+switch host="saxum":
+  sudo -v && nixos-rebuild switch --flake ~/foo-flake#{{host}} --sudo
   reset-theme
 
-hm-conflict:
+[macos]
+switch host="lumia":
+  home-manager switch --flake ~/foo-flake#jdsee@{{host}}
+
+conflict:
   journalctl -xe --unit home-manager-jdsee.service | grep --color -iE "in the way|existing file '[^']+'"

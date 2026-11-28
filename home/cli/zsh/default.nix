@@ -10,8 +10,8 @@ in
 {
   programs.zsh = {
     enable = true;
-    # Left off on purpose: NixOS's programs.zsh.enableGlobalCompInit already runs `compinit`
-    enableCompletion = false;
+    # NixOS's programs.zsh.enableGlobalCompInit already runs `compinit`; macOS doesn't
+    enableCompletion = pkgs.stdenv.hostPlatform.isDarwin;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     dotDir = "${config.xdg.configHome}/zsh";
@@ -117,7 +117,6 @@ in
     ];
 
     shellAliases = {
-      open = "xdg-open";
       vind = "nvim -c 'Telescope zoxide list'";
       vile = "nvim -c 'Telescope find_files'";
       fls = "nvim -c Oil";
@@ -146,14 +145,19 @@ in
       hg = "history 0 | grep";
       diff = "colordiff";
 
-      cbc = "xclip -sel clip";
-      cbp = "xclip -o -sel clip";
 
       img = "qimgv";
       ed = "zeditor";
 
       tt = "toggle-theme";
       ai = "opencode";
+    } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+      open = "xdg-open";
+      cbc = "xclip -sel clip";
+      cbp = "xclip -o -sel clip";
+    } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+      cbc = "pbcopy";
+      cbp = "pbpaste";
     };
   };
 

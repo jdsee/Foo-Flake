@@ -34,6 +34,8 @@ in
 {
   imports = [
     ./nix.nix
+    ./cli
+    ./nvim
     ./desktop
     ./lang/c.nix
     ./apps/firefox.nix

@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }: {
   imports = [
     ./atuin.nix
     ./claude-code
@@ -68,14 +68,11 @@
       lazydocker # Docker TUI
       openconnect # VPN
       pdftk # PDF utils
-      steam-run # Emulate FHS file system
       tldr # Abbreviated man pages
       dust # More intuitive alternative to du
       rlwrap # Add history and easier navigation in line-reading programs
       nh # TODO: needed? -> Reimplementation of common nix-commands
       just # command runner
-      libimobiledevice
-      ifuse
       git-crypt
       timr-tui
 
@@ -83,6 +80,10 @@
       p7zip
       unzip
       zip
+    ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+      steam-run # Emulate FHS file system
+      libimobiledevice
+      ifuse
     ];
   };
 }

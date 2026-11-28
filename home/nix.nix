@@ -5,11 +5,6 @@
 , inputs
 , ...
 }: {
-  imports = [
-    ./cli
-    ./nvim
-  ];
-
   nixpkgs = {
     overlays = builtins.attrValues outputs.overlays ++
       [
@@ -37,7 +32,7 @@
     };
   };
 
-  systemd.user.startServices = "sd-switch";
+  systemd.user.startServices = lib.mkIf pkgs.stdenv.hostPlatform.isLinux "sd-switch";
 
   programs = {
     home-manager.enable = true;
@@ -45,7 +40,7 @@
 
   home = {
     username = lib.mkDefault "jdsee";
-    homeDirectory = lib.mkDefault "/home/${config.home.username}";
+    homeDirectory = lib.mkDefault "${if pkgs.stdenv.hostPlatform.isDarwin then "/Users" else "/home"}/${config.home.username}";
     stateVersion = lib.mkDefault "24.05";
   };
 }

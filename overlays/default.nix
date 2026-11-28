@@ -1,4 +1,4 @@
-{ inputs, system, ... }: {
+{ inputs, ... }: {
   # Makes packages from the stable channel available with `pkgs.stable`
   stable-packages = final: _prev: {
     stable = import inputs.nixpkgs-stable {
@@ -20,6 +20,6 @@
     #   };
     # });
 
-    mux = inputs.mux.packages.${system}.default;
+    mux = inputs.mux.packages.${final.stdenv.hostPlatform.system}.default;
   };
 }

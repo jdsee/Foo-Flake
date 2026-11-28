@@ -1,7 +1,9 @@
-{ ... }:
+{ pkgs, lib, ... }:
 {
   programs.ghostty = {
     enable = true;
+    # nixpkgs only builds ghostty on Linux; ghostty-bin is the official macOS release
+    package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin pkgs.ghostty-bin;
     enableZshIntegration = true;
     installBatSyntax = true;
     installVimSyntax = true;
@@ -43,6 +45,7 @@
       window-decoration = "none";
       gtk-single-instance = true;
       confirm-close-surface = false;
+      macos-option-as-alt = true;
 
       keybind = [
         "alt+r=reload_config"

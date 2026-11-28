@@ -37,6 +37,14 @@ This configuration can either be used with NixOS or Home-Manager on any other di
 sudo nixos-rebuild switch --flake ~/mynix#saxum
 ```
 
+**macOS (Home-Manager only)**
+```bash
+curl -fsSL https://install.determinate.systems/nix | sh -s -- install
+git clone <this repo> ~/foo-flake   # nvim's lazy-lock.json symlink expects this path
+nix run home-manager -- switch --flake ~/foo-flake#jdsee@lumia
+just switch                         # afterwards
+```
+
 **User config with Home-Manager**
 ```bash
 sudo nixos-rebuild switch --flake ~/mynix#saxum

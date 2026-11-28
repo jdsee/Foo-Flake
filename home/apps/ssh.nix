@@ -1,4 +1,4 @@
-{ self, lib, ... }:
+{ lib, ... }:
 {
   # home.file.".ssh" = {
   #   source = "${self}/secrets/ssh";

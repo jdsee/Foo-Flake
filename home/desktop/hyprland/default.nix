@@ -6,6 +6,7 @@ let
   flameshot = lib.getExe pkgs.flameshot;
   ghostty = lib.getExe pkgs.ghostty;
   hyprlock = lib.getExe pkgs.hyprlock;
+  jq = lib.getExe pkgs.jq;
   kanshi = lib.getExe pkgs.kanshi;
   nm-applet = lib.getExe pkgs.networkmanagerapplet;
   nu = lib.getExe pkgs.nushell;
@@ -24,6 +25,14 @@ let
       # Native Wayland ozone crashes the renderer: no Vulkan driver here.
       hyprctl dispatch "hl.dsp.exec_cmd('${ytmdesktop} --ozone-platform=x11')"
       hyprctl dispatch "hl.dsp.workspace.toggle_special('music')"
+      # App restores its saved bounds after map, overriding the size rule.
+      for _ in $(seq 50); do
+        hyprctl clients -j | grep -q "\"class\": \"$class\"" && break
+        sleep 0.2
+      done
+      read -r w h < <(hyprctl monitors -j | ${jq} -r '.[] | select(.focused) | "\(.width / .scale * 0.715 | floor) \(.height / .scale * 0.75 | floor)"')
+      hyprctl dispatch "hl.dsp.window.resize({ x = $w, y = $h, window = 'class:$class' })"
+      hyprctl dispatch "hl.dsp.window.center({ window = 'class:$class' })"
     fi
   '';
 
@@ -90,7 +99,7 @@ in
           match.class = "^(youtube-music-desktop-app)$";
           float = true;
           center = true;
-          size = "70% 75%";
+          size = "71.5% 75%";
           workspace = "special:music";
         }
       ];
@@ -99,7 +108,7 @@ in
         # Primary monitor (workspaces 1-6)
         (map (n: { workspace = toString n; monitor = "desc:${config.monitors.primary}"; }) [ 1 2 3 4 5 6 ])
         # Secondary monitor (workspaces 7-10)
-        ++ (map (n: { workspace = toString n; monitor = "desc:${config.monitors.secondary}"; }) [ 7 8 9 10 ]);
+          ++ (map (n: { workspace = toString n; monitor = "desc:${config.monitors.secondary}"; }) [ 7 8 9 10 ]);
 
       device = [
         # some input configurations clash with custom keymap on Hillside board
@@ -140,7 +149,7 @@ in
         end
       end)
       hl.bind(mainMod .. " + G", hl.dsp.window.fullscreen())
-      hl.bind(mainMod .. " + CTRL + G", hl.dsp.window.float({ action = "toggle" }))
+      hl.bind(mainMod .. " + CTRL + F", hl.dsp.window.float({ action = "toggle" }))
       -- hl.bind(mainMod .. " + ALT + ESCAPE", hl.dsp.exit())
       hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("${hyprlock} --grace 5"))
 
@@ -164,7 +173,6 @@ in
       hl.bind(mainMod .. " + CTRL + O", hl.dsp.exec_cmd("${nu} ${../rofi/rofi-audio.nu} output"))
       hl.bind(mainMod .. " + CTRL + I", hl.dsp.exec_cmd("${nu} ${../rofi/rofi-audio.nu} input"))
       hl.bind(mainMod .. " + CTRL + E", hl.dsp.exec_cmd("${rofi} emoji"))
-      hl.bind(mainMod .. " + CTRL + F", hl.dsp.exec_cmd("${rofi} filebrowser"))
 
       -- Misc.
       -- ══════════════════════════════════════════════════════════════

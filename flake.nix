@@ -30,6 +30,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+
+    rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+
+    renux = {
+      url = "github:zenodea/renux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -45,7 +52,7 @@
       overlays = import ./overlays { inherit inputs; inherit system; };
 
       # nixos-rebuild switch --flake .#your-hostname
-      # - Find conflicting HM file: journalctl -xe --unit home-manager-jdsee.service | grep 'is in the way'
+      # - Find conflicting HM file: just conflict
       nixosConfigurations = rec {
         default = saxum;
 
@@ -58,7 +65,7 @@
         };
       };
 
-      # home-manager switch --flake .#your-username@your-hostname
+      # home-manager switch --flake .#jdsee@saxum
       homeConfigurations = {
         "jdsee@saxum" = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${system};

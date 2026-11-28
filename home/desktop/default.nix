@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
   imports = [
     # ./river
     ./espanso.nix
@@ -15,6 +15,7 @@
     ./mime-types.nix
     ./monitors.nix
     ./rbw.nix
+    ./rex.nix
     ./rofi
     ./screenshot.nix
     # ./swayidle.nix

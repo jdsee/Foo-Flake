@@ -5,8 +5,37 @@
     enableZshIntegration = true;
     installBatSyntax = true;
     installVimSyntax = true;
+    # Neobones Dark sets palette color 0 (black) equal to the background,
+    # so anything printed in plain black is invisible; override just that.
+    themes."neobones-dark-fixed" = {
+      palette = [
+        "0=#55646d"
+        "1=#de6e7c"
+        "2=#90ff6b"
+        "3=#b77e64"
+        "4=#8190d4"
+        "5=#b279a7"
+        "6=#66a5ad"
+        "7=#c6d5cf"
+        "8=#334652"
+        "9=#e8838f"
+        "10=#a0ff85"
+        "11=#d68c67"
+        "12=#92a0e2"
+        "13=#cf86c1"
+        "14=#65b8c1"
+        "15=#98a39e"
+      ];
+      background = "#0f191f";
+      foreground = "#c6d5cf";
+      "cursor-color" = "#ceddd7";
+      "cursor-text" = "#0f191f";
+      "selection-background" = "#3a3e3d";
+      "selection-foreground" = "#c6d5cf";
+    };
+
     settings = {
-      theme = "dark:Neobones Dark,light:Neobones Light";
+      theme = "dark:neobones-dark-fixed,light:Neobones Light";
       font-family = "GeistMono Nerd Font";
       font-size = 15;
       mouse-hide-while-typing = true;

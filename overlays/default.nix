@@ -20,27 +20,6 @@
     #   };
     # });
 
-    # jetbrains = prev.jetbrains // {
-    #   idea = prev.jetbrains.idea.overrideAttrs (oldAttrs: rec {
-    #     version = "2025.1.6";
-    #     src = final.fetchurl {
-    #       url = "https://download.jetbrains.com/idea/ideaIU-${version}.tar.gz";
-    #       sha256 = "sha256-ndvgYQ2rikg/ShLd5YfZBsp//Tme7585X77b2Noxg0U=";
-    #     };
-    #   });
-    # };
-
-    tmux-31c = prev.tmux.overrideAttrs (old: rec {
-      version = "3.1c";
-      patches = [ ];
-      src = final.fetchFromGitHub {
-        owner = "tmux";
-        repo = "tmux";
-        rev = version;
-        sha256 = "sha256-jkGcaghCP4oqw280pLt9XCJEZDZvb9o1sK0grdy/D7s=";
-      };
-    });
-
     mux = inputs.mux.packages.${system}.default;
   };
 }

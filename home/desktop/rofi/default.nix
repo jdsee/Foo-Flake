@@ -10,11 +10,13 @@
       rofi-vpn
     ];
     theme = "themes/minimal-fullscreen";
-    font = "GeistMono Nerd Font 12";
-    terminal = "$TERM";
-    cycle = true;
-    extraConfig = {
-      matching = "glob";
+    settings = {
+      font = "GeistMono Nerd Font 12";
+      terminal = "$TERM";
+      cycle = true;
+      extraConfig = {
+        matching = "glob";
+      };
     };
   };
 

@@ -37,8 +37,6 @@ in
     };
   };
 
-  home-manager.users.${user} = import ./home/${config.networking.hostName}.nix;
-
   users.groups.uinput = { };
 
   services.udev.extraRules = ''

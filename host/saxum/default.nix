@@ -1,24 +1,26 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
   imports = [
-    ./hardware-configuration.nix
-    ./global
-    ./users/jdsee
+    ./hardware.nix
+    ../common.nix
+    ../nixos/global
+    ../nixos/users/jdsee
 
-    ./systemd-boot.nix
-    # ./xdg-desktop-portal.nix
-    ./yubikey.nix
-    ./nvidia.nix
-    ./obs-virtual-cam.nix
-    ./steam.nix
+    ../nixos/systemd-boot.nix
+    ../nixos/yubikey.nix
+    ../nixos/nvidia.nix
+    ../nixos/obs-virtual-cam.nix
+    ../nixos/steam.nix
 
-    ./services/docker.nix
-    ./services/greetd.nix
-    ./services/pipewire.nix
-    ./services/polkit.nix
-    ./services/kanata.nix
+    ../nixos/services/docker.nix
+    ../nixos/services/greetd.nix
+    ../nixos/services/pipewire.nix
+    ../nixos/services/polkit.nix
+    ../nixos/services/kanata.nix
   ];
 
   system.stateVersion = "24.05";
+
+  home-manager.sharedModules = [ inputs.linked-planet.homeManagerModules.linked-planet ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.initrd.luks.devices."luks-059042ae-dbcd-4cb8-bb6d-87e4ab50830f".device = "/dev/disk/by-uuid/059042ae-dbcd-4cb8-bb6d-87e4ab50830f";
@@ -44,12 +46,11 @@
 
   security = {
     rtkit.enable = true;
-    pki.certificateFiles = builtins.map (name: ../secrets/cert + "/${name}")
-      (builtins.attrNames (builtins.readDir ../secrets/cert));
+    pki.certificateFiles = builtins.map (name: ../../secrets/cert + "/${name}")
+      (builtins.attrNames (builtins.readDir ../../secrets/cert));
   };
 
   programs = {
-    zsh.enable = true;
     dconf.enable = true;
     kdeconnect.enable = false;
   };

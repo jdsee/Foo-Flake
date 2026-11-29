@@ -10,6 +10,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nur = {
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -40,15 +45,17 @@
   };
 
   outputs =
-    inputs @ { self, nixpkgs, home-manager, systems, ... }:
+    inputs @ { self, nixpkgs, home-manager, nix-darwin, systems, ... }:
     let
       inherit (self) outputs;
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
+      forAllSystems = f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ]
+        (s: f nixpkgs.legacyPackages.${s});
     in
     {
       packages.${system}.default = pkgs;
-      formatter.${system} = pkgs.nixpkgs-fmt;
+      formatter = forAllSystems (pkgs: pkgs.nixpkgs-fmt);
       overlays = import ./overlays { inherit inputs; };
 
       # nixos-rebuild switch --flake .#your-hostname
@@ -60,7 +67,7 @@
           system = system;
           specialArgs = { inherit inputs outputs self; };
           modules = [
-            ./host
+            ./host/saxum
           ];
         };
       };
@@ -74,27 +81,21 @@
             ./home/saxum.nix
           ];
         };
-
-        # nix run home-manager -- switch --flake .#jdsee@lumia
-        "jdsee@lumia" = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.aarch64-darwin;
-          extraSpecialArgs = { inherit inputs outputs self; };
-          modules = [
-            ./home/lumia.nix
-          ];
-        };
       };
 
-      devShells = {
-        "${system}" = {
-          default = pkgs.mkShell {
-            shellHook = ''
-              export
-              PATH=$PWD/cmds:$PATH
-            '';
-          };
-        };
+      # sudo darwin-rebuild switch --flake .#lumia
+      darwinConfigurations.lumia = nix-darwin.lib.darwinSystem {
+        specialArgs = { inherit inputs outputs self; };
+        modules = [ ./host/lumia ];
       };
+
+      devShells = forAllSystems (pkgs: {
+        default = pkgs.mkShell {
+          shellHook = ''
+            export PATH=$PWD/cmds:$PATH
+          '';
+        };
+      });
     };
 }
 

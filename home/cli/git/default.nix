@@ -1,8 +1,18 @@
-{ pkgs, ... }: {
+{ pkgs, config, ... }: {
   programs.git = {
     enable = true;
     package = pkgs.gitFull;
     lfs.enable = true;
+    # GPG key lives on the YubiKey (Linux); the Mac signs with its SSH key
+    signing = {
+      signByDefault = true;
+    } // (if pkgs.stdenv.hostPlatform.isDarwin then {
+      format = "ssh";
+      key = "${config.home.homeDirectory}/.ssh/id_ed25519";
+    } else {
+      format = "openpgp";
+      key = "6128A43A0BC671ED";
+    });
     hooks = {
       # prepare-commit-msg = ./hooks/prepare-commit-msg;
     };
@@ -32,9 +42,6 @@
       help = {
         autoCorrect = 0;
       };
-      user.signingKey = "6128A43A0BC671ED";
-      commit.gpgSign = true;
-      tag.gpgSign = true;
       rebase.autoStash = true;
       rerere = {
         enabled = true;

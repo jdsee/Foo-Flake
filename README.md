@@ -21,9 +21,10 @@ mynix
 │   ├── desktop     # Desktop setup and Desktop Utilities
 │   └── neovim      # Beloved $EDITOR
 │
-├── host            # System wide configuration
-│   ├── services    # System services
-│   └── users       # System users (links to ./home/<username>.nix)
+├── host            # System wide configuration, one directory per host
+│   ├── common.nix  # Options shared by NixOS and nix-darwin
+│   ├── nixos       # Linux-only modules (services, users, hardware support)
+│   └── darwin      # macOS-only modules (nix-darwin)
 │
 └── overlays        # Customization of packages
 ```

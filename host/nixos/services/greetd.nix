@@ -31,7 +31,7 @@
   };
 
   environment.etc = {
-    "greetd/wallpaper".source = ../../home/desktop/wallpaper/resources/Road-Trip_2560x1440.png;
+    "greetd/wallpaper".source = ../../../home/desktop/wallpaper/resources/Road-Trip_2560x1440.png;
     "greetd/environments".text = ''
       river
       zsh

@@ -42,7 +42,9 @@
       font-size = 15;
       mouse-hide-while-typing = true;
       gtk-tabs-location = "hidden";
-      window-decoration = "none";
+      # macOS: hidden titlebar keeps the close button yabai needs
+      window-decoration = if pkgs.stdenv.hostPlatform.isDarwin then "auto" else "none";
+      macos-titlebar-style = "hidden";
       gtk-single-instance = true;
       confirm-close-surface = false;
       macos-option-as-alt = true;
@@ -50,6 +52,10 @@
       keybind = [
         "alt+r=reload_config"
         "ctrl+enter=unbind"
+      ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+        # Linux-style terminal copy/paste (Karabiner leaves ctrl alone in Ghostty)
+        "ctrl+shift+c=copy_to_clipboard"
+        "ctrl+shift+v=paste_from_clipboard"
       ];
     };
   };

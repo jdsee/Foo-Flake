@@ -9,7 +9,7 @@ switch host="saxum":
 
 [macos]
 switch host="lumia":
-  home-manager switch --flake ~/foo-flake#jdsee@{{host}}
+  sudo darwin-rebuild switch --flake ~/foo-flake#{{host}}
 
 conflict:
   journalctl -xe --unit home-manager-jdsee.service | grep --color -iE "in the way|existing file '[^']+'"

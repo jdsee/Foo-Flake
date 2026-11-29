@@ -9,6 +9,7 @@
     ./desktop/rex.nix
     ./desktop/jankyborders.nix
     ./desktop/karabiner
+    ./desktop/eurkey.nix
     ./apps/firefox.nix
   ];
 

@@ -2,30 +2,7 @@
 let
   builtIn = { type = "device_if"; identifiers = [{ is_built_in_keyboard = true; }]; };
 
-  # Apps that keep real ctrl: terminals and vim-style editors
-  keepCtrlApps = {
-    type = "frontmost_application_unless";
-    bundle_identifiers = [
-      "^com\\.mitchellh\\.ghostty$"
-      "^com\\.jetbrains\\."
-      "^dev\\.zed\\.Zed"
-    ];
-  };
-
-  # ctrl(+shift)+key -> cmd(+shift)+key
-  ctrlToCmdKeys = [
-    "a" "b" "c" "f" "i" "l" "n" "o" "p" "q" "r" "s" "t" "u" "v" "w" "x" "z"
-    "equal_sign" "hyphen" "0"
-  ];
-
-  remap = from: fromMods: to: toMods: {
-    type = "basic";
-    from = { key_code = from; modifiers = { mandatory = fromMods; optional = [ "shift" ]; }; };
-    to = [{ key_code = to; modifiers = toMods; }];
-    conditions = [ keepCtrlApps ];
-  };
-
-  # Same as the kanata base layer on Linux (host/services/kanata.nix)
+  # Same as the kanata base layer on Linux (host/nixos/services/kanata.nix)
   escCtrl = key: {
     type = "basic";
     from = { key_code = key; modifiers.optional = [ "any" ]; };
@@ -47,7 +24,7 @@ let
   };
 in
 {
-  imports = [ ./yabai.nix ];
+  imports = [ ./linux.nix ./yabai.nix ];
 
   options.karabiner.rules = lib.mkOption {
     type = lib.types.listOf lib.types.attrs;
@@ -65,20 +42,6 @@ in
           (shiftChord "d" "f" "left_shift")
           (shiftChord "j" "k" "right_shift")
         ];
-      }
-      {
-        description = "Linux-style ctrl shortcuts (outside terminals/editors)";
-        manipulators =
-          map (k: remap k [ "control" ] k [ "command" ]) ctrlToCmdKeys
-          ++ [
-            (remap "y" [ "control" ] "z" [ "command" "shift" ]) # redo
-            (remap "left_arrow" [ "control" ] "left_arrow" [ "option" ])
-            (remap "right_arrow" [ "control" ] "right_arrow" [ "option" ])
-            (remap "delete_or_backspace" [ "control" ] "delete_or_backspace" [ "option" ])
-            (remap "delete_forward" [ "control" ] "delete_forward" [ "option" ])
-            (remap "home" [ ] "left_arrow" [ "command" ])
-            (remap "end" [ ] "right_arrow" [ "command" ])
-          ];
       }
     ];
 

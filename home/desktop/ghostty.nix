@@ -47,7 +47,8 @@
       macos-titlebar-style = "hidden";
       gtk-single-instance = true;
       confirm-close-surface = false;
-      macos-option-as-alt = true;
+      # right option stays a compose key for EurKEY umlauts (eurkey.nix)
+      macos-option-as-alt = "left";
 
       keybind = [
         "alt+r=reload_config"
@@ -56,6 +57,9 @@
         # Linux-style terminal copy/paste (Karabiner leaves ctrl alone in Ghostty)
         "ctrl+shift+c=copy_to_clipboard"
         "ctrl+shift+v=paste_from_clipboard"
+        "ctrl++=increase_font_size:1"
+        "ctrl+-=decrease_font_size:1"
+        "ctrl+0=reset_font_size"
       ];
     };
   };

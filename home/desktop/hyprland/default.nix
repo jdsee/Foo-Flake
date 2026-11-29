@@ -112,8 +112,9 @@ in
 
       device = [
         # some input configurations clash with custom keymap on Hillside board
-        { name = "zmk-project-hillside46-keyboard"; kb_options = zmkKbOptions; kb_layout = "de"; }
-        { name = "hillside46-keyboard"; kb_options = zmkKbOptions; kb_layout = "de"; }
+        # EurKEY: US base, umlauts on AltGr (matches the firmware's US keycodes)
+        { name = "zmk-project-hillside46-keyboard"; kb_options = zmkKbOptions; kb_layout = "eu"; }
+        { name = "hillside46-keyboard"; kb_options = zmkKbOptions; kb_layout = "eu"; }
       ];
     };
 

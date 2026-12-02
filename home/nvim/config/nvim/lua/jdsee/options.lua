@@ -46,7 +46,7 @@ opt.splitbelow = true      -- open new horizontal splits on the bottom
 opt.joinspaces = false     -- prevent some weird extra spaces
 
 -- Style
-vim.cmd [[ colorscheme neobones ]]         -- theme
+vim.cmd [[ colorscheme silverpoint ]]      -- theme (colors/silverpoint.lua)
 opt.showmatch = true                       -- show matching brackets
 opt.cursorline = true                      -- highlight current line
 opt.cmdheight = 0                          -- hide command line when not used

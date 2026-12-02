@@ -20,10 +20,12 @@
   system.primaryUser = "jdsee";
   users.users.jdsee.home = "/Users/jdsee";
 
-  # nix-darwin's services.karabiner-elements targets pre-v15 daemons; use the cask
   homebrew = {
     enable = true;
-    casks = [ "karabiner-elements" ];
+    casks = [
+      "karabiner-elements"
+      "yt-music"
+    ];
   };
 
   system.defaults.NSGlobalDomain = {

@@ -1,8 +1,10 @@
 -- Rex config, tmux style. Linked from ~/.config/rex/init.lua via
--- mkOutOfStoreSymlink (home/desktop/rex.nix): edit here, then ctrl+f r.
+-- mkOutOfStoreSymlink (home/desktop/rex/default.nix): edit here, then ctrl+f r.
 --
 -- Rex matches the character the active layout types, unshifted. These keys
 -- assume a US-based layout (EurKEY, home/desktop/eurkey.nix): " is shift+'.
+
+require("sessionizer")
 
 local prefix = "ctrl+f"
 local function bind(key, action, args)
@@ -30,6 +32,21 @@ end
 -- Sessions ------------------------------------------------------------------------
 
 bind("s", "session.switch")
+bind("g", "sessionizer")                            -- tmux-sessionizer.sh
+bind("shift+l", "last_session")                     -- L  switch-client -l
+bind("shift+h", "home_session")                     -- H  main session (sessionizer.lua)
+
+rex.action{
+  name  = "last_session",
+  title = "Go to Last Session",
+  run   = function(ctx, args)
+    local r, err = rex.call("focus_history.reverse", { not_session_id = ctx.session_id })
+    if r == nil then error(err, 0) end
+    if r.reversed then
+      rex.client.queue("session.select", { session_id = r.session_id, window_id = r.window_id })
+    end
+  end,
+}
 bind("shift+4", "session.rename")                   -- $
 bind("shift+9", "session.previous")                 -- (
 bind("shift+0", "session.next")                     -- )
@@ -38,7 +55,7 @@ bind("shift+0", "session.next")                     -- )
 
 bind("shift+'", "pane.split", { direction = "right" }) -- "  split-window -h
 bind("shift+5", "pane.split", { direction = "down" })  -- %  split-window
-bind("x", "pane.close")                                -- kill-pane
+bind("x", "client.close")                              -- kill-pane: pane, else tab
 bind("z", "pane.zoom")                                 -- resize-pane -Z
 bind("o", "pane.focus_next")                           -- select-pane -t :.+
 bind(";", "client.navigate.back")                      -- last-pane

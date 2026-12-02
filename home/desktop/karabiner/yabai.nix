@@ -52,19 +52,26 @@ let
   };
 
   karabinerMods = { ctrl = "control"; shift = "shift"; alt = "option"; };
-  toManipulator = chord: run:
+  # wm layer variable is set by the left_command rule in default.nix
+  wmHeld = { type = "variable_if"; name = "wm"; value = 1; };
+  toManipulator = chord: to:
     let parts = lib.splitString "-" chord; in {
       type = "basic";
       from = {
         key_code = lib.last parts;
-        modifiers.mandatory = [ "command" ] ++ map (m: karabinerMods.${m}) (lib.init parts);
+        modifiers.mandatory = map (m: karabinerMods.${m}) (lib.init parts);
       };
-      to = [{ shell_command = run; }];
+      inherit to;
+      conditions = [ wmHeld ];
     };
 in
 {
-  karabiner.rules = [{
-    description = "yabai on cmd";
-    manipulators = lib.mapAttrsToList toManipulator wmBinds;
+  # before linux.nix, which would otherwise grab wm+ctrl+f/n/s/t
+  karabiner.rules = lib.mkOrder 750 [{
+    description = "yabai on wm layer";
+    manipulators =
+      lib.mapAttrsToList (chord: run: toManipulator chord [{ shell_command = run; }]) wmBinds
+      # launcher, like mainMod+Space -> rofi on Linux
+      ++ [ (toManipulator "spacebar" [{ key_code = "spacebar"; modifiers = [ "command" ]; }]) ];
   }];
 }

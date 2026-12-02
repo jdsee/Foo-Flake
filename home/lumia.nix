@@ -6,7 +6,7 @@
     ./nvim
     ./desktop/fonts.nix
     ./desktop/ghostty.nix
-    ./desktop/rex.nix
+    ./desktop/rex
     ./desktop/jankyborders.nix
     ./desktop/karabiner
     ./desktop/eurkey.nix

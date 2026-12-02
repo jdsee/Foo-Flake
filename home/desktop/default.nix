@@ -16,7 +16,7 @@
     ./mime-types.nix
     ./monitors.nix
     ./rbw.nix
-    ./rex.nix
+    ./rex
     ./rofi
     ./screenshot.nix
     # ./swayidle.nix

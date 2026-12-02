@@ -28,10 +28,7 @@ return {
       options = {
         theme = 'auto',
         globalstatus = true,
-        section_separators = {
-          left = '',
-          right = ''
-        },
+        section_separators = '', -- the bars have no background (lualine/themes/silverpoint.lua)
       },
       sections = {
         lualine_c = { 'filename' }

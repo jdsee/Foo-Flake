@@ -8,9 +8,10 @@
 
   services.rex.enable = pkgs.stdenv.hostPlatform.isLinux;
 
-  # Live link to the repo, so edits apply on reload without a rebuild
   xdg.configFile."rex/init.lua".source = config.lib.file.mkOutOfStoreSymlink
     "${config.home.homeDirectory}/foo-flake/home/desktop/rex/init.lua";
+  xdg.configFile."rex/sessionizer.lua".source = config.lib.file.mkOutOfStoreSymlink
+    "${config.home.homeDirectory}/foo-flake/home/desktop/rex/sessionizer.lua";
 
   # included from ~/.ssh/config
   xdg.configFile."rex/ssh_guard.conf".source =

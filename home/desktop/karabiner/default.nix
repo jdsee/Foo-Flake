@@ -11,6 +11,11 @@ let
     parameters."basic.to_if_alone_timeout_milliseconds" = 150;
     conditions = [ builtIn ];
   };
+  mod = from: to: extra: {
+    type = "basic";
+    from = { key_code = from; modifiers.optional = [ "any" ]; };
+    to = [{ key_code = to; }];
+  } // extra;
   shiftChord = a: b: shift: {
     type = "basic";
     from = {
@@ -35,10 +40,23 @@ in
   config = {
     karabiner.rules = lib.mkBefore [
       {
-        description = "Built-in keyboard: caps/ctrl tap=esc hold=ctrl, df/jk = shift";
+        # All boards send standard codes (ZMK: GUI on thumb, alt on left shift spot).
+        # Built-in row becomes: option | cmd | wm | space
+        description = "Left modifiers: cmd = wm layer, option -> cmd, built-in ctrl -> option";
+        manipulators = [
+          # held: yabai binds (yabai.nix); sends nothing to apps, like Super on Linux
+          (mod "left_command" null {
+            to = [{ set_variable = { name = "wm"; value = 1; }; }];
+            to_after_key_up = [{ set_variable = { name = "wm"; value = 0; }; }];
+          })
+          (mod "left_option" "left_command" { })
+          (mod "left_control" "left_option" { conditions = [ builtIn ]; })
+        ];
+      }
+      {
+        description = "Built-in keyboard: caps tap=esc hold=ctrl, df/jk = shift";
         manipulators = [
           (escCtrl "caps_lock")
-          (escCtrl "left_control")
           (shiftChord "d" "f" "left_shift")
           (shiftChord "j" "k" "right_shift")
         ];

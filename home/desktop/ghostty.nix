@@ -69,7 +69,7 @@
       background-opacity-cells = true; # coloured cells (cursor line, bars) are see-through too
       font-size = 15;
       mouse-hide-while-typing = true;
-      gtk-tabs-location = "hidden";
+      window-show-tab-bar = "never";
       # macOS: hidden titlebar keeps the close button yabai needs
       window-decoration = if pkgs.stdenv.hostPlatform.isDarwin then "auto" else "none";
       macos-titlebar-style = "hidden";

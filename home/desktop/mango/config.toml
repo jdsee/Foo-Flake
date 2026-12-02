@@ -1,0 +1,127 @@
+# Linked via mkOutOfStoreSymlink (home/desktop/mango/default.nix): edits auto-reload.
+# Options: https://github.com/DreamMaoMao/mango/wiki/
+
+[global]
+auto_reload_config = 1
+tag_num = 10
+
+animations = 0
+layer_animations = 0
+border_radius = 0
+gap_inner_horizontal = 0
+gap_inner_vertical = 0
+gap_outer_horizontal = 0
+gap_outer_vertical = 0
+border_px = 3
+focus_color = 0xffac00ee
+border_color = 0x3b3b3baa
+
+# keyboard
+repeat_rate = 42
+repeat_delay = 420
+# EurKEY: US base, umlauts on AltGr
+xkb_rules_layout = "eu"
+xkb_rules_options = "ctrl:nocaps,grp:alt_space_toggle,altwin:swap_alt_win,shift:both_capslock_cancel"
+
+tap_to_click = 2
+trackpad_natural_scrolling = 1
+mouse_natural_scrolling = 1
+
+# Hillside: no global xkb options; rule keymaps don't inherit, hence the layout again
+[[rule.device_rule]]
+name = "ZMK Project Hillside46 Keyboard"
+kb_layout = "eu"
+
+[[rule.device_rule]]
+name = "Hillside46 Keyboard"
+kb_layout = "eu"
+
+[bind.default]
+# General
+"SUPER+ALT+Escape" = "quit"
+"SUPER+x" = "killclient"
+"SUPER+g" = "togglefullscreen"
+"SUPER+CTRL+f" = "togglefloating"
+"SUPER+c" = "centerwin"
+"SUPER+ALT+l" = "spawn,hyprlock --grace 5"
+"SUPER+SHIFT+Escape" = "spawn,pkill -x rofi"
+
+# Applications / launchers
+"SUPER+Return" = "spawn,ghostty"
+"SUPER+b" = "spawn,firefox"
+"SUPER+space" = "spawn,rofi -show drun"
+"SUPER+s" = "spawn,flameshot gui"
+
+# Focus
+"SUPER+h" = "focusdir,left"
+"SUPER+j" = "focusdir,down"
+"SUPER+k" = "focusdir,up"
+"SUPER+l" = "focusdir,right"
+"SUPER+Tab" = "focusstack,next"
+"SUPER+SHIFT+Tab" = "focusstack,prev"
+
+# Move windows
+"SUPER+SHIFT+h" = "exchange_client,left"
+"SUPER+SHIFT+j" = "exchange_client,down"
+"SUPER+SHIFT+k" = "exchange_client,up"
+"SUPER+SHIFT+l" = "exchange_client,right"
+
+# Resize windows
+"SUPER+CTRL+h" = "resizewin,-100,+0"
+"SUPER+CTRL+j" = "resizewin,+0,-100"
+"SUPER+CTRL+k" = "resizewin,+0,+100"
+"SUPER+CTRL+l" = "resizewin,+100,+0"
+
+# Tags (workspaces)
+"SUPER+q" = "view,1,0"
+"SUPER+w" = "view,2,0"
+"SUPER+e" = "view,3,0"
+"SUPER+r" = "view,4,0"
+"SUPER+t" = "view,5,0"
+"SUPER+y" = "view,6,0"
+"SUPER+u" = "view,7,0"
+"SUPER+i" = "view,8,0"
+"SUPER+o" = "view,9,0"
+"SUPER+p" = "view,10,0"
+"SUPER+f" = "view,-1,0"
+
+"SUPER+SHIFT+q" = "tag,1,0"
+"SUPER+SHIFT+w" = "tag,2,0"
+"SUPER+SHIFT+e" = "tag,3,0"
+"SUPER+SHIFT+r" = "tag,4,0"
+"SUPER+SHIFT+t" = "tag,5,0"
+"SUPER+SHIFT+y" = "tag,6,0"
+"SUPER+SHIFT+u" = "tag,7,0"
+"SUPER+SHIFT+i" = "tag,8,0"
+"SUPER+SHIFT+o" = "tag,9,0"
+"SUPER+SHIFT+p" = "tag,10,0"
+
+# Add/remove a tag to the current view (show several at once)
+"SUPER+ALT+q" = "toggleview,1"
+"SUPER+ALT+w" = "toggleview,2"
+"SUPER+ALT+e" = "toggleview,3"
+"SUPER+ALT+r" = "toggleview,4"
+"SUPER+ALT+t" = "toggleview,5"
+"SUPER+ALT+y" = "toggleview,6"
+"SUPER+ALT+u" = "toggleview,7"
+"SUPER+ALT+i" = "toggleview,8"
+"SUPER+ALT+o" = "toggleview,9"
+"SUPER+ALT+p" = "toggleview,10"
+
+# Monitors
+"SUPER+n" = "focusmon,right"
+"SUPER+SHIFT+n" = "tagmon,right"
+
+# Media keys
+"NONE+XF86AudioRaiseVolume" = "spawn,pamixer -i 5"
+"NONE+XF86AudioLowerVolume" = "spawn,pamixer -d 5"
+"NONE+XF86AudioMute" = "spawn,pamixer --toggle-mute"
+"NONE+XF86AudioPlay" = "spawn,playerctl play-pause"
+"NONE+XF86AudioPrev" = "spawn,playerctl previous"
+"NONE+XF86AudioNext" = "spawn,playerctl next"
+"NONE+XF86MonBrightnessUp" = "spawn,brightnessctl set +5%"
+"NONE+XF86MonBrightnessDown" = "spawn,brightnessctl set 5%-"
+
+[mousebind.default]
+"SUPER+btn_left" = "moveresize,curmove"
+"SUPER+btn_right" = "moveresize,curresize"

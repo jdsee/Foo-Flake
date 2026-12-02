@@ -12,6 +12,7 @@
     ./hyprlock.nix
     ./kanshi.nix
     ./mako.nix
+    ./mango
     ./mime-types.nix
     ./monitors.nix
     ./rbw.nix

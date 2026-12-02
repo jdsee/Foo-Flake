@@ -7,7 +7,6 @@
     ./desktop/fonts.nix
     ./desktop/ghostty.nix
     ./desktop/rex
-    ./desktop/jankyborders.nix
     ./desktop/karabiner
     ./desktop/eurkey.nix
     ./apps/firefox.nix

@@ -1,8 +1,5 @@
 { pkgs, config, ... }:
 
-let
-  # kotlin-lsp = pkgs.callPackage ./kotlin-lsp.nix { };
-in
 {
   # TODO: Move Neovim config to separate flake
 
@@ -24,6 +21,9 @@ in
     withNodeJs = true;
     withPython3 = true;
     withRuby = false;
+
+    # HM's provider settings go via wrapper flags, so init.lua stays ours
+    sideloadInitLua = true;
   };
 
   home.packages = with pkgs; [
@@ -55,16 +55,7 @@ in
     # kotlin-lsp
   ];
 
-  xdg.configFile = {
-    nvim = {
-      source = ./config/nvim;
-      recursive = true;
-    };
-
-    # Keep lazy-lock.json writable and tracked in the flake working tree so
-    # `:Lazy sync`/`:Lazy update` write through to it directly.
-    "nvim/lazy-lock.json".source =
-      config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/foo-flake/home/nvim/config/nvim/lazy-lock.json";
-  };
+  # Live link to the repo, so edits apply without a rebuild
+  xdg.configFile.nvim.source = config.lib.file.mkOutOfStoreSymlink
+    "${config.home.homeDirectory}/foo-flake/home/nvim/config/nvim";
 }

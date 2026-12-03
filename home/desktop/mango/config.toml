@@ -2,6 +2,7 @@
 # Options: https://github.com/DreamMaoMao/mango/wiki/
 
 [global]
+exec_once = "noctalia"
 auto_reload_config = 1
 tag_num = 10
 
@@ -23,7 +24,6 @@ border_color = 0x3b3b3baa
 # keyboard
 repeat_rate = 42
 repeat_delay = 420
-# EurKEY: US base, umlauts on AltGr
 xkb_rules_layout = "eu"
 xkb_rules_options = "ctrl:nocaps,grp:alt_space_toggle,altwin:swap_alt_win,shift:both_capslock_cancel"
 

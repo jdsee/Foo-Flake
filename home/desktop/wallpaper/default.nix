@@ -1,4 +1,4 @@
-{ config, ... }: {
+{ config, lib, ... }: {
 
   imports = [ ./config.nix ];
 
@@ -11,20 +11,20 @@
     enable = true;
     settings = {
       preload = [
-        config.wallpaper.light.primary
-        config.wallpaper.light.secondary
-        config.wallpaper.dark.primary
-        config.wallpaper.dark.secondary
+        "${config.wallpaper.light.primary}"
+        "${config.wallpaper.light.secondary}"
+        "${config.wallpaper.dark.primary}"
+        "${config.wallpaper.dark.secondary}"
       ];
       wallpaper = [
         {
           monitor = "";
-          path = config.wallpaper.dark.primary;
+          path = "${config.wallpaper.dark.primary}";
           fit_mode = "cover";
         }
         {
           monitor = "desc:${config.monitors.secondary}";
-          path = config.wallpaper.dark.secondary;
+          path = "${config.wallpaper.dark.secondary}";
           fit_mode = "cover";
         }
       ];

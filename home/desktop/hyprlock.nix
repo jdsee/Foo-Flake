@@ -16,7 +16,7 @@
       background = [
         {
           monitor = "";
-          path = config.wallpaper.dark.primary;
+          path = "${config.wallpaper.dark.primary}";
           blur_passes = 3;
           contrast = 0.8916;
           brightness = 0.8172;
@@ -25,7 +25,7 @@
         }
         {
           monitor = "desc:${config.monitors.secondary}";
-          path = config.wallpaper.dark.secondary;
+          path = "${config.wallpaper.dark.secondary}";
           blur_passes = 3;
           contrast = 0.8916;
           brightness = 0.8172;

@@ -1,6 +1,5 @@
 { pkgs, lib, config, ... }:
 let
-  # Stays in Nix: not worth hot-reloading, and pins jq/ytmdesktop
   openOrLaunchYoutubeMusic = pkgs.writeShellApplication {
     name = "open-or-launch-youtube-music";
     runtimeInputs = [ pkgs.jq pkgs.ytmdesktop ];
@@ -9,14 +8,8 @@ let
       if hyprctl clients -j | grep -q "\"class\": \"$class\""; then
         hyprctl dispatch "hl.dsp.workspace.toggle_special('music')"
       else
-        # Native Wayland ozone crashes the renderer: no Vulkan driver here.
         hyprctl dispatch "hl.dsp.exec_cmd('${lib.getExe pkgs.ytmdesktop} --ozone-platform=x11')"
         hyprctl dispatch "hl.dsp.workspace.toggle_special('music')"
-        # App restores its saved bounds after map, overriding the size rule.
-        for _ in $(seq 50); do
-          hyprctl clients -j | grep -q "\"class\": \"$class\"" && break
-          sleep 0.2
-        done
         read -r w h < <(hyprctl monitors -j | jq -r '.[] | select(.focused) | "\(.width / .scale * 0.715 | floor) \(.height / .scale * 0.75 | floor)"')
         hyprctl dispatch "hl.dsp.window.resize({ x = $w, y = $h, window = 'class:$class' })"
         hyprctl dispatch "hl.dsp.window.center({ window = 'class:$class' })"
@@ -27,12 +20,10 @@ in
 {
   imports = [
     ./waybar.nix
-    # ./ashell.nix
   ];
 
   # Hyprland
   # ══════════════════════════════════════════════════════════════
-  # HM keeps package, systemd target and .luarc.json; the config itself is plain Lua.
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";

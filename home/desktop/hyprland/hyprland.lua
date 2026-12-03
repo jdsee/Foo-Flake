@@ -26,7 +26,7 @@ hl.config({
 
   input = {
     natural_scroll = true,
-    kb_options = "ctrl:nocaps,grp:alt_space_toggle,altwin:swap_alt_win,shift:both_capslock_cancel",
+    kb_options = "ctrl:nocaps,altwin:swap_lalt_lwin,shift:both_capslock_cancel",
     kb_layout = "eu",
     repeat_rate = 42,
     repeat_delay = 420,
@@ -41,7 +41,6 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
 -- Devices
 -- ══════════════════════════════════════════════════════════════
--- some input options class with custom zmk firmware for hillside
 for _, name in ipairs({ "zmk-project-hillside46-keyboard", "hillside46-keyboard" }) do
   hl.device({ name = name, kb_options = "ctrl:nocaps,grp:alt_space_toggle,shift:both_capslock_cancel" })
 end

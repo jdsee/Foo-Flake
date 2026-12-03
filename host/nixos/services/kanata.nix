@@ -20,10 +20,19 @@
           lctl @esctl
           caps @esctl)
 
-        ;; home-row shift combos; shift stays held until both keys are released
+        ;; home-row combos
         (defchordsv2
+          ;; shift
           (d f) lsft 40 all-released ()
-          (j k) rsft 40 all-released ())
+          (j k) rsft 40 all-released ()
+
+          ;; ralt
+          (s d) ralt 40 all-released ()
+          (k l) ralt 40 all-released ()
+
+          ;; shift+ralt
+          (s d f) (multi lsft ralt) 40 all-released ()
+          (j k l) (multi rsft ralt) 40 all-released ())
       '';
     };
   };
